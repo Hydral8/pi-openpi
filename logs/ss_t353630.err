@@ -1,0 +1,66 @@
+23:34:24.691 [I] Running on: dgx001                                                               (4176561:train.py:196)
+INFO:2026-01-31 23:34:25,309:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+23:34:25.309 [I] Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig' (4176561:xla_bridge.py:925)
+INFO:2026-01-31 23:34:25,310:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+23:34:25.310 [I] Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory (4176561:xla_bridge.py:925)
+23:34:26.471 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x1554ff4a35c0> (4176561:base_pytree_checkpoint_handler.py:334)
+23:34:26.471 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x1554ff4a35c0> (4176561:base_pytree_checkpoint_handler.py:334)
+23:34:26.471 [I] [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID. (4176561:multihost.py:390)
+23:34:26.472 [I] [process=0][thread=MainThread] CheckpointManager init: checkpointers=None, item_names=None, item_handlers={'assets': <openpi.training.checkpoints.CallbackHandler object at 0x155383a72960>, 'train_state': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a70290>, 'params': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a647d0>}, handler_registry=None (4176561:checkpoint_manager.py:620)
+23:34:26.472 [I] Deferred registration for item: "assets". Adding handler `<openpi.training.checkpoints.CallbackHandler object at 0x155383a72960>` for item "assets" and save args `<class 'openpi.training.checkpoints.CallbackSave'>` and restore args `<class 'openpi.training.checkpoints.CallbackRestore'>` to `_handler_registry`. (4176561:composite_checkpoint_handler.py:234)
+23:34:26.473 [I] Deferred registration for item: "train_state". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a70290>` for item "train_state" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (4176561:composite_checkpoint_handler.py:234)
+23:34:26.473 [I] Deferred registration for item: "params". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a647d0>` for item "params" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (4176561:composite_checkpoint_handler.py:234)
+23:34:26.473 [I] Deferred registration for item: "metrics". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x1553c83e54c0>` for item "metrics" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`. (4176561:composite_checkpoint_handler.py:234)
+23:34:26.473 [I] Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x155383a72960>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x155383a72960>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a70290>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a70290>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a647d0>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a647d0>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x1553c83e54c0>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x1553c83e54c0>}). (4176561:composite_checkpoint_handler.py:502)
+23:34:26.473 [I] orbax-checkpoint version: 0.11.13                                                (4176561:abstract_checkpointer.py:35)
+23:34:26.473 [I] [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x155383b03ba0> timeout: 7200 secs and primary_host=0 for async checkpoint writes (4176561:async_checkpointer.py:170)
+23:34:26.475 [I] Found 0 checkpoint steps in /home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/checkpoints/pi06_multi/pi06_v1 (4176561:checkpoint_manager.py:1701)
+23:34:26.475 [I] [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=10000, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/checkpoints/pi06_multi/pi06_v1: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x155383a72c60> (4176561:checkpoint_manager.py:801)
+23:34:26.475 [I] Checkpoint directory exists, but does not contain any checkpoints. Aborting resume. (4176561:checkpoints.py:59)
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/mabbasi27/.netrc.
+wandb: Currently logged in as: mabbasi27 (DeepRL185) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run w8carvwf
+wandb: Tracking run with wandb version 0.24.1
+wandb: Run data is saved locally in /home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/wandb/run-20260131_233426-w8carvwf
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run pi06_v1
+wandb: ⭐️ View project at https://wandb.ai/DeepRL185/openpi
+wandb: 🚀 View run at https://wandb.ai/DeepRL185/openpi/runs/w8carvwf
+23:34:27.908 [I] Norm stats not found in /home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/assets/pi06_multi/tinkerbuggy/serve-wine-v1, skipping. (4176561:config.py:203)
+23:34:27.909 [I] data_config: DataConfig(repo_id='lerobot/aloha_sim_transfer_cube_human', additional_repo_ids=['lerobot/aloha_sim_insertion_human', 'lerobot/aloha_sim_transfer_cube_scripted', 'lerobot/aloha_sim_insertion_scripted'], asset_id='tinkerbuggy/serve-wine-v1', norm_stats=None, repack_transforms=Group(inputs=[RepackTransform(structure={'images': {'cam_high': 'observation.images.top'}, 'state': 'observation.state', 'actions': 'action'})], outputs=[]), data_transforms=Group(inputs=[AlohaInputs(adapt_to_pi=True)], outputs=[AlohaOutputs(adapt_to_pi=True)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt='Complete the manipulation task'), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x15550331a990>, discrete_state_input=True), PadStatesAndActions(model_action_dim=14)], outputs=()), use_quantile_norm=True, action_sequence_keys=('action',), prompt_from_task=False, rlds_data_dir=None, action_space=None, datasets=()) (4176561:data_loader.py:308)
+Traceback (most recent call last):
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/train.py", line 280, in <module>
+    main(_config.cli())
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/train.py", line 220, in main
+    data_loader = _data_loader.create_data_loader(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 321, in create_data_loader
+    return create_torch_data_loader(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 367, in create_torch_data_loader
+    dataset = create_torch_dataset(data_config, action_horizon, model_config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 180, in create_torch_dataset
+    dataset_meta = lerobot_dataset.LeRobotDatasetMetadata(rid)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py", line 104, in __init__
+    self.load_metadata()
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py", line 163, in load_metadata
+    check_version_compatibility(self.repo_id, self._version, CODEBASE_VERSION)
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/utils.py", line 483, in check_version_compatibility
+    raise BackwardCompatibilityError(repo_id, v_check)
+lerobot.datasets.backward_compatibility.BackwardCompatibilityError: 
+The dataset you requested (lerobot/aloha_sim_transfer_cube_human) is in 2.1 format.
+
+We introduced a new format since v3.0 which is not backward compatible with v2.1.
+Please, update your dataset to the new format using this command:
+```
+python -m lerobot.datasets.v30.convert_dataset_v21_to_v30 --repo-id=lerobot/aloha_sim_transfer_cube_human
+```
+
+If you already have a converted version uploaded to the hub, then this error might be because of
+an older version in your local cache. Consider deleting the cached version and retrying.
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+

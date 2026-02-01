@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/compute_norm_stats.py", line 14, in <module>
+    import openpi.training.config as _config
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/config.py", line 1238
+    ),
+    ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '[' on line 635

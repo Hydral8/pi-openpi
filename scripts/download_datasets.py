@@ -73,7 +73,7 @@ def download_oxe_datasets(data_dir: str, datasets: list[str]) -> None:
 def download_lerobot_datasets(datasets: list[str]) -> None:
     """Download LeRobot datasets."""
     try:
-        from lerobot.common.datasets.lerobot_dataset import LeRobotDataset
+        from lerobot.datasets.lerobot_dataset import LeRobotDataset
     except ImportError:
         logger.error("lerobot not installed. Run: pip install lerobot")
         return

@@ -1,0 +1,101 @@
+23:07:22.070 [I] Running on: dgx001                                                               (3678339:train.py:196)
+INFO:2026-01-31 23:07:23,213:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+23:07:23.213 [I] Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig' (3678339:xla_bridge.py:925)
+INFO:2026-01-31 23:07:23,215:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+23:07:23.215 [I] Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory (3678339:xla_bridge.py:925)
+23:07:24.418 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x1555001f2420> (3678339:base_pytree_checkpoint_handler.py:334)
+23:07:24.418 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x1555001f2420> (3678339:base_pytree_checkpoint_handler.py:334)
+23:07:24.418 [I] [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID. (3678339:multihost.py:390)
+23:07:24.419 [I] [process=0][thread=MainThread] CheckpointManager init: checkpointers=None, item_names=None, item_handlers={'assets': <openpi.training.checkpoints.CallbackHandler object at 0x155383a69e50>, 'train_state': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a69a90>, 'params': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x1553c9b91580>}, handler_registry=None (3678339:checkpoint_manager.py:620)
+23:07:24.419 [I] Deferred registration for item: "assets". Adding handler `<openpi.training.checkpoints.CallbackHandler object at 0x155383a69e50>` for item "assets" and save args `<class 'openpi.training.checkpoints.CallbackSave'>` and restore args `<class 'openpi.training.checkpoints.CallbackRestore'>` to `_handler_registry`. (3678339:composite_checkpoint_handler.py:234)
+23:07:24.419 [I] Deferred registration for item: "train_state". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a69a90>` for item "train_state" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (3678339:composite_checkpoint_handler.py:234)
+23:07:24.419 [I] Deferred registration for item: "params". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x1553c9b91580>` for item "params" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (3678339:composite_checkpoint_handler.py:234)
+23:07:24.419 [I] Deferred registration for item: "metrics". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x155383a6b350>` for item "metrics" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`. (3678339:composite_checkpoint_handler.py:234)
+23:07:24.419 [I] Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x155383a69e50>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x155383a69e50>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a69a90>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x155383a69a90>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x1553c9b91580>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x1553c9b91580>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x155383a6b350>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x155383a6b350>}). (3678339:composite_checkpoint_handler.py:502)
+23:07:24.420 [I] orbax-checkpoint version: 0.11.13                                                (3678339:abstract_checkpointer.py:35)
+23:07:24.420 [I] [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x155383a89580> timeout: 7200 secs and primary_host=0 for async checkpoint writes (3678339:async_checkpointer.py:170)
+23:07:24.421 [I] Found 0 checkpoint steps in /home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/checkpoints/pi06_multi/pi06_v1 (3678339:checkpoint_manager.py:1701)
+23:07:24.421 [I] [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=10000, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/checkpoints/pi06_multi/pi06_v1: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x155383a68230> (3678339:checkpoint_manager.py:801)
+23:07:24.422 [I] Checkpoint directory exists, but does not contain any checkpoints. Aborting resume. (3678339:checkpoints.py:59)
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/mabbasi27/.netrc.
+wandb: Currently logged in as: mabbasi27 (DeepRL185) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.24.1
+wandb: Run data is saved locally in /home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/wandb/run-20260131_230724-dimvrrqj
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run pi06_v1
+wandb: ⭐️ View project at https://wandb.ai/DeepRL185/openpi
+wandb: 🚀 View run at https://wandb.ai/DeepRL185/openpi/runs/dimvrrqj
+23:07:25.754 [I] Norm stats not found in /home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/assets/pi06_multi/tinkerbuggy/serve-wine-v1, skipping. (3678339:config.py:203)
+23:07:25.755 [I] data_config: DataConfig(repo_id='lerobot/aloha_sim_transfer_cube_human', additional_repo_ids=['lerobot/aloha_sim_insertion_human', 'lerobot/aloha_sim_transfer_cube_scripted', 'lerobot/aloha_sim_insertion_scripted'], asset_id='tinkerbuggy/serve-wine-v1', norm_stats=None, repack_transforms=Group(inputs=[RepackTransform(structure={'images': {'cam_high': 'observation.images.top'}, 'state': 'observation.state', 'actions': 'action'})], outputs=[]), data_transforms=Group(inputs=[AlohaInputs(adapt_to_pi=True)], outputs=[AlohaOutputs(adapt_to_pi=True)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt='Complete the manipulation task'), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x15534c114050>, discrete_state_input=True), PadStatesAndActions(model_action_dim=14)], outputs=()), use_quantile_norm=True, action_sequence_keys=('action',), prompt_from_task=False, rlds_data_dir=None, action_space=None, datasets=()) (3678339:data_loader.py:308)
+Traceback (most recent call last):
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/train.py", line 280, in <module>
+    main(_config.cli())
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/train.py", line 220, in main
+    data_loader = _data_loader.create_data_loader(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 321, in create_data_loader
+    return create_torch_data_loader(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 367, in create_torch_data_loader
+    dataset = create_torch_dataset(data_config, action_horizon, model_config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 181, in create_torch_dataset
+    dataset = lerobot_dataset.LeRobotDataset(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/common/datasets/lerobot_dataset.py", line 513, in __init__
+    check_timestamps_sync(timestamps, episode_indices, ep_data_index_np, self.fps, self.tolerance_s)
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/common/datasets/utils.py", line 532, in check_timestamps_sync
+    raise ValueError(
+ValueError: One or several timestamps unexpectedly violate the tolerance inside episode range.
+                This might be due to synchronization issues during data collection.
+                
+[{'diff': -7.98, 'episode_index': 49, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 0, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 1, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 2, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 3, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 4, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 5, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 6, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 7, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 8, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 9, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 10, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 11, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 12, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 13, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 14, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 15, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 16, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 17, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 18, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 19, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 20, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 21, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 22, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 23, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 24, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 25, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 26, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 27, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 28, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 29, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 30, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 31, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 32, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 33, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 34, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 35, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 36, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 37, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 38, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 39, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 40, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 41, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 42, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 43, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 44, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 45, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 46, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 47, 'timestamps': [7.98, 0.0]},
+ {'diff': -7.98, 'episode_index': 48, 'timestamps': [7.98, 0.0]}]

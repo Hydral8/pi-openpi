@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py", line 104, in __init__
+    self.load_metadata()
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py", line 162, in load_metadata
+    self.info = load_info(self.root)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/utils.py", line 298, in load_info
+    info = load_json(local_dir / INFO_PATH)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/utils.py", line 265, in load_json
+    with open(fpath) as f:
+         ^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mabbasi27/.cache/huggingface/lerobot/erich23/serve-wine-v1-aloha/meta/info.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/compute_norm_stats.py", line 117, in <module>
+    tyro.cli(main)
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/tyro/_cli.py", line 281, in cli
+    out = run_with_args_from_cli()
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/compute_norm_stats.py", line 98, in main
+    data_loader, num_batches = create_torch_dataloader(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/compute_norm_stats.py", line 34, in create_torch_dataloader
+    dataset = _data_loader.create_torch_dataset(data_config, action_horizon, model_config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 204, in create_torch_dataset
+    dataset_meta = lerobot_dataset.LeRobotDatasetMetadata(repo_id)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py", line 107, in __init__
+    self.revision = get_safe_version(self.repo_id, self.revision)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/utils.py", line 532, in get_safe_version
+    raise RevisionNotFoundError(
+huggingface_hub.errors.RevisionNotFoundError: Your dataset must be tagged with a codebase version.
+            Assuming _version_ is the codebase_version value in the info.json, you can run this:
+            ```python
+            from huggingface_hub import HfApi
+
+            hub_api = HfApi()
+            hub_api.create_tag("erich23/serve-wine-v1-aloha", tag="_version_", repo_type="dataset")
+            ```
+            

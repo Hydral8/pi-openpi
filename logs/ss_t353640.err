@@ -1,0 +1,73 @@
+Computing stats:   0%|          | 0/1574 [00:00<?, ?it/s]/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+Computing stats:   0%|          | 0/1574 [00:07<?, ?it/s]
+Traceback (most recent call last):
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/compute_norm_stats.py", line 117, in <module>
+    tyro.cli(main)
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/tyro/_cli.py", line 281, in cli
+    out = run_with_args_from_cli()
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/compute_norm_stats.py", line 105, in main
+    for batch in tqdm.tqdm(data_loader, total=num_batches, desc="Computing stats"):
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/tqdm/std.py", line 1181, in __iter__
+    for obj in iterable:
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 525, in __iter__
+    batch = next(data_iter)
+            ^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 733, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 1515, in _next_data
+    return self._process_data(data, worker_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 1550, in _process_data
+    data.reraise()
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/torch/_utils.py", line 750, in reraise
+    raise exception
+KeyError: Caught KeyError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/torch/utils/data/_utils/worker.py", line 349, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 89, in __getitem__
+    return self._transform(self._dataset[index])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/transforms.py", line 70, in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/transforms.py", line 101, in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/jax/_src/tree.py", line 155, in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/jax/_src/tree_util.py", line 358, in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/jax/_src/tree_util.py", line 358, in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/transforms.py", line 101, in <lambda>
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ~~~~~~~~~^^^
+KeyError: 'observation.images.top'
+
+Exception ignored in atexit callback: <function _exit_function at 0x1554336bfce0>
+Traceback (most recent call last):
+  File "/cm/shared/apps/amh-conda/lib/python3.12/multiprocessing/util.py", line 360, in _exit_function
+    p.join()
+  File "/cm/shared/apps/amh-conda/lib/python3.12/multiprocessing/process.py", line 149, in join
+    res = self._popen.wait(timeout)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cm/shared/apps/amh-conda/lib/python3.12/multiprocessing/popen_fork.py", line 43, in wait
+    return self.poll(os.WNOHANG if timeout == 0.0 else 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cm/shared/apps/amh-conda/lib/python3.12/multiprocessing/popen_fork.py", line 27, in poll
+    pid, sts = os.waitpid(self.pid, flag)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/torch/utils/data/_utils/signal_handling.py", line 73, in handler
+    _error_if_any_worker_fails()
+RuntimeError: DataLoader worker (pid 277898) is killed by signal: Terminated. 

@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py", line 104, in __init__
+    self.load_metadata()
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py", line 162, in load_metadata
+    self.info = load_info(self.root)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/utils.py", line 298, in load_info
+    info = load_json(local_dir / INFO_PATH)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/utils.py", line 265, in load_json
+    with open(fpath) as f:
+         ^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/serve-wine-v1-14d/meta/info.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/compute_norm_stats.py", line 117, in <module>
+    tyro.cli(main)
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/tyro/_cli.py", line 281, in cli
+    out = run_with_args_from_cli()
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/compute_norm_stats.py", line 98, in main
+    data_loader, num_batches = create_torch_dataloader(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/scripts/compute_norm_stats.py", line 34, in create_torch_dataloader
+    dataset = _data_loader.create_torch_dataset(data_config, action_horizon, model_config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/src/openpi/training/data_loader.py", line 204, in create_torch_dataset
+    dataset_meta = lerobot_dataset.LeRobotDatasetMetadata(repo_id)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/lerobot_dataset.py", line 107, in __init__
+    self.revision = get_safe_version(self.repo_id, self.revision)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/utils.py", line 529, in get_safe_version
+    hub_versions = get_repo_versions(repo_id)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/lerobot/datasets/utils.py", line 498, in get_repo_versions
+    repo_refs = api.list_repo_refs(repo_id, repo_type="dataset")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/home/mabbasi27/physical-ai-eshan/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/mabbasi27/physical-ai-eshan/eshan/pi-openpi/serve-wine-v1-14d'. Use `repo_type` argument if needed.

@@ -1192,6 +1192,49 @@ _CONFIGS = [
         save_interval=5_000,
         keep_period=10_000,
     ),
+    # Pi0.6 eshan - Overide of pi06_multi 
+    TrainConfig(
+        name="pi06_test_eshan",
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b",  # Pi0.5 architecture
+            action_expert_variant="gemma_300m",
+            action_dim=6,
+            action_horizon=50,
+        ),
+        data=MultiLeRobotDataConfig(
+            repo_ids=("tinkerbuggy/serve-wine-v1",),
+            default_prompt="Complete the manipulation task",
+            use_delta_joint_actions=False,
+            adapt_to_pi=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform({
+                        "images": {
+                            "cam_high": "observation.images.left",   # Use 'left' camera as high
+                            "cam_low": "observation.images.right"    # Use 'right' camera as low
+                        },
+                        "state": "observation.state",
+                        "actions": "action",
+                    })
+                ]
+            ),
+        ),
+        # Load Pi0.5 pretrained weights
+        weight_loader=weight_loaders.CheckpointWeightLoader("gs://openpi-assets/checkpoints/pi05_base/params"),
+        # Freeze VLM backbone
+        freeze_filter=nnx_utils.PathRegex(".*PaliGemma/llm/(?!.*_1).*"),
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1_000,
+            peak_lr=5e-5,
+            decay_steps=30_000,
+            decay_lr=1e-6,
+        ),
+        num_train_steps=30_000,  # Much fewer steps with frozen backbone
+        batch_size=32,
+        save_interval=5_000,
+        keep_period=10_000,
+    ),
     # Pi0.6 Comprehensive - Multi-task fine-tuning for general-purpose robot
     # Trains on diverse tasks: manipulation, language following, multi-embodiment
     # Uses frozen backbone for efficiency
